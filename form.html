@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Form</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" type="text/css" href="css/style.css">
+	<script>
+		word="LOGIN";
+		i=0;
+		dir=1;
+				function replay() {
+			document.getElementById("myh1").innerHTML = word.substring(0, i);
+
+			i += dir;
+
+			if (i > word.length) {
+				dir = -1;
+				i = word.length;
+			} else if (i < 0) {
+				dir = 1;
+				i = 0;
+			}
+
+			setTimeout(replay, 200);
+		
+		}
+	</script>
+</head>
+<body onload="replay()">
+	<h1 id="myh1">LOGIN</h1><br>
+	<form name="inscription" method="post" action="" class="myform">
+		<input type="text" class="myinput" name="adresse" placeholder="Adresse e-mail ou numéro de tél."><br>
+		<input type="password" class="myinput1" name="pass" placeholder="Mot de pass"><br>
+		<input type="submit" class="mybutton" name="button" value="Se connecter">
+		<a href="" class="mylien">Mot de passe oublié ?</a>
+	</form>
+</body>
+</html>
